@@ -38,30 +38,34 @@ function GuestBook({ fName }) {
   };
 
   const handleSendMessage = useDebounce(() => {
-    const isValid = validation({ name, wish, isAttend: willArrive });
+    const isValid = validation({name, wish, isAttend: willArrive});
 
     const now = new Date();
     const last = new Date(guestbookSection.time);
 
     if (isValid && now.getTime() <= last.getTime()) {
-      var data = { name, wish, isAttend: willArrive };
+      var data = {name, wish, isAttend: willArrive};
       fetch(WISH_API_LINK, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          token: 'dam-cuoi-cua-dang-va-nga',
+          data
+        }),
       })
-        .then((response) => response.json())
-        .then((data) => {
-          setName("");
-          setWish("");
-          setWillArrive(null);
-          setActive(true);
-        })
-        .catch((error) => {
-          alert("Xin lỗi ! Có lỗi phía server .");
-        });
+          .then((response) => response.json())
+          .then((data) => {
+            setName("");
+            setWish("");
+            setWillArrive(null);
+            setActive(true);
+          })
+          .catch((error) => {
+            console.log(error)
+            alert("Xin lỗi ! Có lỗi phía server .");
+          });
     } else {
       alert("Hết thời gian chúc mừng");
     }

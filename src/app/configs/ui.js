@@ -1,6 +1,6 @@
 import images from "../images";
 
-const WISH_API_LINK = ""; // use mock api
+const WISH_API_LINK = "https://script.google.com/macros/s/AKfycbw59go0psq-Z1bumTietG31mSxr82XztPkWro0DoORLSSPJWEHt8-wFOUBLyVgRPa5Y/exec";
 const cdnLink = "https://res.cloudinary.com/do6sozxbo/image/upload/f_auto,q_auto/v1/wedding5";
 const cdnLink2 = "https://res.cloudinary.com/ph4aqsxn/image/upload";
 
@@ -73,7 +73,7 @@ const daysInMonth = [
 // invitation intro (first section)
 const introSection = {
   mainImage:
-    "https://res.cloudinary.com/ph4aqsxn/image/upload/f_auto,q_auto,h_0.40,w_0.40/NQM00540",
+    "https://res.cloudinary.com/ph4aqsxn/image/upload/f_auto,q_auto:good,h_0.40,w_0.40/NQM00540",
   brideFirstLetter: "Đ",
   groomFirstLetter: "N",
 };
@@ -122,9 +122,10 @@ const albumSection = {
 
 // guestbook section
 
-const guestbookSection = {
+let guestbookSection;
+guestbookSection = {
   image: `${cdnLink2}/f_auto,q_auto,h_0.30,w_0.30/NQM00622`,
-  time: "28/12/2026",
+  time: "2026-12-28",
 };
 
 // gift section
@@ -162,10 +163,10 @@ const timerSection = {
 
 const finalSection = {
   images: [
-    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1200/f_auto,q_auto/NQM00805`,
-    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1200/f_auto,q_auto/NQM00763`,
-    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1200/f_auto,q_auto/NQM00869`,
-    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1200/f_auto,q_auto/NQM00831`,
+    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/NQM00805`,
+    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/NQM00763`,
+    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/NQM00869`,
+    `${cdnLink2}/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/NQM00831`,
   ],
 };
 

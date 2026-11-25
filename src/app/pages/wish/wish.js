@@ -15,28 +15,34 @@ function Wish({}) {
   const [wishes, setWishes] = useState([]);
   const searchParams = useSearchParams();
 
-  const name = searchParams.get("name") || "You";
+  const name = searchParams.get("name") || "Unknown";
 
-  useEffect(() => {
-    function compareByDate(a, b) {
-      return b.createdAt - a.createdAt;
-    }
+    useEffect(() => {
+        function compareByDate(a, b) {
+            return b.timestamp - a.timestamp;
+        }
 
-    if (!WISH_API_LINK) {
-      const data = wishArray.sort(compareByDate);
-      setWishes(data);
-    } else {
-      fetch(WISH_API_LINK)
-        .then((response) => response.json())
-        .then((data) => {
-          data = data.sort(compareByDate);
-          setWishes(data);
-        })
-        .catch((error) => {
-          console.error("Error:", error);
-        });
-    }
-  }, []);
+        if (!WISH_API_LINK) {
+            const data = wishArray.sort(compareByDate);
+            setWishes(data);
+        } else {
+            fetch(WISH_API_LINK)
+                .then((response) => {
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return response.json()
+                })
+                .then((data) => {
+                    // hỗ trợ cả 2 shape: mảng trực tiếp hoặc { ok, data: [...] }
+                    const list = Array.isArray(data) ? data : data?.data;
+                    if (!Array.isArray(list)) throw new Error("Dữ liệu lời chúc không hợp lệ");
+                    setWishes([...list].sort(compareByDate));
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                    setWishes([]);
+                });
+        }
+    }, []);
 
   return (
     <div className={cx("wrapper")}>
