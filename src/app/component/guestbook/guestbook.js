@@ -16,6 +16,7 @@ import {
   configConfetti,
   guestbookSection,
   WISH_API_LINK,
+  TOKEN_BODY,
 } from "@/app/configs/ui";
 const cx = classNames.bind(styles);
 
@@ -51,7 +52,7 @@ function GuestBook({ fName }) {
           "Content-Type": "text/plain;charset=utf-8",
         },
         body: JSON.stringify({
-          token: 'dam-cuoi-cua-dang-va-nga',
+          token: TOKEN_BODY,
           data
         }),
       })

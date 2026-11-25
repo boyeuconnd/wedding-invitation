@@ -1,6 +1,7 @@
 import images from "../images";
 
-const WISH_API_LINK = "https://script.google.com/macros/s/AKfycbw59go0psq-Z1bumTietG31mSxr82XztPkWro0DoORLSSPJWEHt8-wFOUBLyVgRPa5Y/exec";
+const WISH_API_LINK = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT || "";
+const TOKEN_BODY = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT_TOKEN_BODY || "";
 const cdnLink = "https://res.cloudinary.com/do6sozxbo/image/upload/f_auto,q_auto/v1/wedding5";
 const cdnLink2 = "https://res.cloudinary.com/ph4aqsxn/image/upload";
 
@@ -350,4 +351,5 @@ export {
   finalSection,
   WISH_API_LINK,
   metaData,
+  TOKEN_BODY,
 };
