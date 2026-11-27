@@ -2,7 +2,6 @@ import images from "../images";
 
 const WISH_API_LINK = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT || "";
 const TOKEN_BODY = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT_TOKEN_BODY || "";
-const cdnLink = "https://res.cloudinary.com/do6sozxbo/image/upload/f_auto,q_auto/v1/wedding5";
 const cdnLink2 = "https://res.cloudinary.com/ph4aqsxn/image/upload";
 
 // common
@@ -104,7 +103,9 @@ const profileSection = {
 // invitation section
 
 const invitationSection = {
-  imgs: [`${cdnLink}/e7`, `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`, `${cdnLink}/e6`],
+  imgs: [`${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00558`,
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`,
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00576`],
   activeDay: 28,
 };
 
@@ -174,9 +175,9 @@ const finalSection = {
 // Album Page
 
 const albumPage = {
-  topImage: `${cdnLink}/aland3`,
-  bottomImage: `${cdnLink}/aland2`,
-  mainImage: `${cdnLink2}/f_auto,q_auto:good,w_1200,c_limit/NQM00082`,
+  topImage: `${cdnLink2}/f_auto,q_auto,g_auto/wedding-album-header.jpg`,
+  bottomImage: `${cdnLink2}/f_auto,q_auto,g_auto/wedding-album-footer.jpg`,
+  mainImage: `${cdnLink2}/f_auto,q_auto:good,w_1000,c_limit/NQM00082`,
 };
 
 const albumA = [
@@ -184,7 +185,7 @@ const albumA = [
     imgs: [
       {
         id: 1,
-        img: `${cdnLink}/e1`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00866.jpg`,
       },
 
       {
@@ -198,11 +199,11 @@ const albumA = [
     imgs: [
       {
         id: 3,
-        img: `${cdnLink}/e3`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00208.jpg`,
       },
       {
         id: 4,
-        img: `${cdnLink}/e5`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00017.jpg`,
       },
     ],
   },
@@ -211,11 +212,11 @@ const albumA = [
     imgs: [
       {
         id: 5,
-        img: `${cdnLink}/e6`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00500.jpg`, // ngang
       },
       {
         id: 6,
-        img: `${cdnLink}/e7`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00529.jpg`,
       },
     ],
   },
@@ -224,11 +225,11 @@ const albumA = [
     imgs: [
       {
         id: 7,
-        img: `${cdnLink}/e8`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00825.jpg`, //ngang
       },
       {
         id: 8,
-        img: `${cdnLink}/groom3`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00090.jpg`,
       },
     ],
   },
@@ -239,7 +240,7 @@ const albumB = [
     imgs: [
       {
         id: 9,
-        img: `${cdnLink}/e9`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00669.jpg`,
       },
     ],
   },
@@ -248,7 +249,7 @@ const albumB = [
     imgs: [
       {
         id: 10,
-        img: `${cdnLink}/e13`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00559.jpg`,
       },
     ],
   },
@@ -256,7 +257,7 @@ const albumB = [
     imgs: [
       {
         id: 11,
-        img: `${cdnLink}/e10`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00645.jpg`,
       },
     ],
   },
@@ -264,7 +265,7 @@ const albumB = [
     imgs: [
       {
         id: 12,
-        img: `${cdnLink}/e11`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00576.jpg`,
       },
     ],
   },
@@ -275,7 +276,7 @@ const albumC = [
     imgs: [
       {
         id: 13,
-        img: `${cdnLink}/e15`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00788.jpg`,
       },
     ],
   },
@@ -283,15 +284,19 @@ const albumC = [
     imgs: [
       {
         id: 14,
-        img: `${cdnLink}/e14`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00892.jpg`,
       },
+      {
+        id: 17,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00762.jpg`,
+      }
     ],
   },
   {
     imgs: [
       {
         id: 15,
-        img: `${cdnLink}/e16`,
+        img: `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/album/NQM00959.jpg`,
       },
     ],
   },
@@ -299,7 +304,7 @@ const albumC = [
     imgs: [
       {
         id: 16,
-        img: `${cdnLink}/e17`,
+        img: `${cdnLink2}/f_auto,q_auto/album/NQM00712.jpg`,
       },
     ],
   },
