@@ -52,9 +52,44 @@
   }
 }
 
+.contacts {
+  width: 100%;
+  max-width: 620px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+
+.contact-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+
+  .btn {
+    max-width: 100%;
+  }
+}
+
+.contact-col + .contact-col {
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.contact-label {
+  font-family: StyleScript;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
 .address {
-  max-width: 400px;
-  margin: 24px;
+  max-width: 300px;
+  margin: 12px 0;
   text-align: center;
   font-size: 2.2rem;
   font-weight: 600;
@@ -123,5 +158,19 @@
 @media (max-width: 767px) {
   .img {
     width: 100px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacts {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+
+  .contact-col + .contact-col {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    margin-top: 24px;
+    padding-top: 24px;
   }
 }

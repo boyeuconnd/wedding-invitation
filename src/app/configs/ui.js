@@ -30,10 +30,20 @@ const weddingInfo = [
       time: "13:00",
       full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
     },
-    address: "55 Âu Cơ, Phường Nam Định, Tỉnh Ninh Bình",
-    street: "55 Âu Cơ, Phường Nam Định, Tỉnh Ninh Bình",
-    mapUrl: "https://maps.app.goo.gl/45sihFA5EzDJ5J2WA",
-    phone: "0829 427 568",
+    groom: {
+      label: "Chú rể",
+      address: "55 Âu Cơ, Phường Nam Định, Tỉnh Ninh Bình",
+      street: "55 Âu Cơ, Phường Nam Định, Tỉnh Ninh Bình",
+      mapUrl: "https://maps.app.goo.gl/45sihFA5EzDJ5J2WA",
+      phoneNo: "0829 427 568",
+    },
+    bride: {
+      label: "Cô dâu",
+      address: "Xóm 2, Thôn Đồng Phú, Xã Lê Quý Đôn, tỉnh Hưng Yên",
+      street: "Xóm 2, Thôn Đồng Phú, Xã Lê Quý Đôn, tỉnh Hưng Yên",
+      mapUrl: "https://maps.app.goo.gl/7z6S6tcM4wwFPho99",
+      phoneNo: "0945 343 786",
+    },
     posision: "bottom left",
   },
 ];
@@ -105,7 +115,7 @@ const profileSection = {
 const invitationSection = {
   imgs: [`${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00558`,
     `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`,
-    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00576`],
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00576`],
   activeDay: 28,
 };
 

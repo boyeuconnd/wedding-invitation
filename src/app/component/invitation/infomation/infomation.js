@@ -8,15 +8,53 @@ import House from "@/app/icons/house";
 
 const cx = classNames.bind(styles);
 
-function Infomation({
-  className,
-  img = "",
-  time = "",
-  address = "",
-  street = "",
-  mapUrl = "",
-  phone = "",
-}) {
+function ContactColumn({ data = {}, direction = "left", inView = false }) {
+  const {
+    label = "",
+    address = "",
+    street = "",
+    mapUrl = "",
+    phoneNo = "",
+  } = data;
+
+  const offset = direction === "left" ? "-60px" : "60px";
+
+  return (
+    <div
+      className={cx("contact-col")}
+      style={{
+        transform: inView ? "none" : `translateX(${offset})`,
+        opacity: inView ? 1 : 0,
+        transition: "all 1.5s cubic-bezier(0.17, 0.55, 0.55, 1) 0.5s",
+      }}
+    >
+      <p className={cx("contact-label")}>{label}</p>
+
+      {address && <div className={cx("address")}>{address}</div>}
+
+      {phoneNo && (
+        <a className={cx("btn", "ani-btn")} href={`tel:${phoneNo}`}>
+          <FaPhone className={cx("icon")} />
+          {phoneNo}
+        </a>
+      )}
+
+      {(mapUrl || street) && (
+        <a
+          className={cx("btn")}
+          href={mapUrl || `http://maps.google.com/?q=${street}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FaMapMarkerAlt className={cx("icon")} />
+          Đường đi
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Infomation({ className, img = "", time = {}, groom = {}, bride = {} }) {
   const boxRef = useRef();
   const boxInView = useInView(boxRef, { once: true });
   return (
@@ -56,20 +94,10 @@ function Infomation({
         </span>
       </p>
 
-      <div className={cx("address")}>{address}</div>
-      <a className={cx("btn", "ani-btn")} href={`tel:${phone}`}>
-        <FaPhone className={cx("icon")} />
-        {phone}
-      </a>
-      <a
-        className={cx("btn")}
-        href={mapUrl || `http://maps.google.com/?q=${street}`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FaMapMarkerAlt className={cx("icon")} />
-        Đường đi
-      </a>
+      <div className={cx("contacts")}>
+        <ContactColumn data={groom} direction="left" inView={boxInView} />
+        <ContactColumn data={bride} direction="right" inView={boxInView} />
+      </div>
     </div>
   );
 }
