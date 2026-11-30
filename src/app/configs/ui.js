@@ -326,24 +326,24 @@ const metaData = {
   main: {
     title: "Báo Hỉ Đăng - Nga | Kính Mời",
     graphImage:
-      "https://res.cloudinary.com/do6sozxbo/image/upload/v1730558395/wedding5/land.jpg",
+        `${cdnLink2}/f_auto,q_auto/graph_img_home.jpg`,
   },
 
   wish: {
     title: "Tất cả lời chúc dành cho Đăng - Nga",
     graphImage:
-      "https://res.cloudinary.com/do6sozxbo/image/upload/v1730558395/wedding5/am11.jpg",
+        `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00927.jpg`,
   },
 
   invitation: {
     title: "Báo Hỉ | Form Nhập Tên",
     graphImage:
-      "https://res.cloudinary.com/do6sozxbo/image/upload/v1730394150/wedding5_1/a3.jpg",
+        `${cdnLink2}/f_auto,q_auto,h_0.50,w_0.50/NQM00927.jpg`,
   },
   album: {
     title: "Album của Đăng - Nga",
     graphImage:
-      "https://res.cloudinary.com/do6sozxbo/image/upload/v1730558395/wedding5/final3.jpg",
+        `${cdnLink2}/f_auto,q_auto/graph_img_album.jpg`,
   },
 };
 
