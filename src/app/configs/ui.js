@@ -113,9 +113,10 @@ const profileSection = {
 // invitation section
 
 const invitationSection = {
-  imgs: [`${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00558`,
-    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`,
-    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00576`],
+  imgs: [
+      `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00192`,
+      `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00558`,
+      `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00576`],
   activeDay: 28,
 };
 

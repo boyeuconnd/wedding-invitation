@@ -161,11 +161,12 @@ function GuestBook({ fName }) {
           />
           <label htmlFor="or">Không biết</label>
         </div>
-        <p className={cx("help-text")}>
+        {/*<p className={cx("help-text")}>
           Nếu không thể gửi lời nhắn bằng trình duyệt trong{" "}
           <strong>Messeger</strong> , hãy thử mở trình duyệt bên ngoài (
           <strong>Chome, Safia,...</strong>){" "}
         </p>
+        */}
 
         <button
           ref={ref}
