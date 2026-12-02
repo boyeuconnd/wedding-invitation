@@ -194,6 +194,7 @@ function GuestBook({ fName }) {
           Mừng cưới
         </button> */}
         <button
+          id="wish-more"
           className={cx("btn")}
           style={{
             transform: isInView ? "translateY(0)" : "translateY(80px)",
@@ -201,6 +202,7 @@ function GuestBook({ fName }) {
             transition: "all 1s cubic-bezier(0.17, 0.55, 0.55, 1) 0.3s",
           }}
           onClick={() => {
+            sessionStorage.setItem("wi_from_wish", "1");
             router.push(`/wish?name=${fName}`);
           }}
         >

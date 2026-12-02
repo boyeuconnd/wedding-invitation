@@ -25,7 +25,7 @@ function Album({ name }) {
   }, []);
 
   return (
-    <div className={cx("wrapper")}>
+    <div className={cx("wrapper")} id="album-section">
       <div className={cx("header")}>
         <div className={cx("side-img-wrap")} ref={viewRef}>
           <img
@@ -129,7 +129,16 @@ function Album({ name }) {
         </Slider>
       </div>
 
-      <Link className={cx("btn")} href={`/albums?name=${name}`}>
+      <Link
+        id="album-more"
+        className={cx("btn")}
+        href={`/albums?name=${name}`}
+        onClick={(e) => {
+          // mở tab mới (ctrl/cmd/shift click) -> không đánh dấu quay lại
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          sessionStorage.setItem("wi_from_album", "1");
+        }}
+      >
         Xem hết album
       </Link>
     </div>
