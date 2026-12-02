@@ -83,7 +83,7 @@ const daysInMonth = [
 // invitation intro (first section)
 const introSection = {
   mainImage:
-    "https://res.cloudinary.com/ph4aqsxn/image/upload/f_auto,q_auto:good,h_0.40,w_0.40/NQM00540",
+    `${cdnLink2}/f_auto,q_auto:good,h_0.40,w_0.40/NQM00539_1`,
   brideFirstLetter: "Đ",
   groomFirstLetter: "N",
 };
@@ -123,13 +123,17 @@ const invitationSection = {
 // album section
 
 const albumSection = {
+  imagesNextTheText: [
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/page-006`, // [0] left image (side-img)
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00466`, // [1] right image (main-img)
+  ],
   images: [
     `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00831`,
     `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00116`,
-    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`, // [2] ← left image (side-img)
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00234`,
     `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00622`,
     `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00176`,
-    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00466`, // [5] ← right image (main-img)
+    `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00466`,
   ],
 };
 

@@ -29,7 +29,7 @@ function Album({ name }) {
       <div className={cx("header")}>
         <div className={cx("side-img-wrap")} ref={viewRef}>
           <img
-            src={albumSection.images[2]}
+            src={albumSection.imagesNextTheText[0]}
             className={cx("side-img")}
             style={{
               transform: isInView
@@ -49,7 +49,7 @@ function Album({ name }) {
           <div className={cx("main-img-wrap")}>
             <img
               className={cx("main-img")}
-              src={albumSection.images[5]}
+              src={albumSection.imagesNextTheText[1]}
               style={{
                 transform: isInView
                   ? "translateX(0) rotate(0deg)"
