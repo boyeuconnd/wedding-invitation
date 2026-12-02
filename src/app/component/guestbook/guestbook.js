@@ -40,7 +40,7 @@ function GuestBook({ fName }) {
 
   const handleSendMessage = useDebounce(() => {
     const isValid = validation({name, wish, isAttend: willArrive});
-
+    if(!isValid) return;
     const now = new Date();
     const last = new Date(guestbookSection.time);
 

@@ -97,7 +97,7 @@ const profileSection = {
     {
       title: "bride",
       name: "Lê Thị Nga",
-      avatar: `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00302`,
+      avatar: `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00247`,
       images: [`${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00293`,
         `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00310`],
     },
