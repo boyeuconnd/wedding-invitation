@@ -9,10 +9,12 @@ import Sad from "@/app/icons/sad";
 import Angry from "@/app/icons/angry";
 import wishArray from "@/api/wishes";
 import { WISH_API_LINK } from "@/app/configs/ui";
+import loadingAnimation from "@/app/animation/Loading_with_Heart.svg";
 const cx = classNames.bind(styles);
 
 function Wish({}) {
   const [wishes, setWishes] = useState([]);
+  const [loading, setLoading] = useState(true);
   const searchParams = useSearchParams();
 
   const name = searchParams.get("name") || "Unknown";
@@ -25,6 +27,7 @@ function Wish({}) {
         if (!WISH_API_LINK) {
             const data = wishArray.sort(compareByDate);
             setWishes(data);
+            setLoading(false);
         } else {
             fetch(WISH_API_LINK)
                 .then((response) => {
@@ -36,13 +39,23 @@ function Wish({}) {
                     const list = Array.isArray(data) ? data : data?.data;
                     if (!Array.isArray(list)) throw new Error("Dữ liệu lời chúc không hợp lệ");
                     setWishes([...list].sort(compareByDate));
+                    setLoading(false);
                 })
                 .catch((error) => {
                     console.error("Error:", error);
                     setWishes([]);
+                    setLoading(false);
                 });
         }
     }, []);
+
+  if (loading) {
+    return (
+      <div className={cx("loader")}>
+        <img className={cx("loaderAnimation")} src={loadingAnimation.src} alt="" />
+      </div>
+    );
+  }
 
   return (
     <div className={cx("wrapper")}>

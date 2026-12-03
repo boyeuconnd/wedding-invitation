@@ -7,6 +7,30 @@
   background-color: #fff;
 }
 
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  animation-name: loaderBackdrop;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+}
+
+.loaderAnimation {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes loaderBackdrop {
+  50% {
+    background-color: #ffe6f2;
+  }
+}
+
 .title {
   margin-top: 24px;
   font-size: 3rem;
