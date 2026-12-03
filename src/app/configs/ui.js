@@ -25,10 +25,10 @@ const configConfetti = {
 const weddingInfo = [
   {
     time: {
-      date: "28/12",
+      date: "27/12",
       year: "2026",
-      time: "13:00",
-      full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
+      time: "11:00",
+      full: "Chủ Nhật, Ngày 27 Tháng 12 năm 2026",
     },
     groom: {
       label: "Chú rể",
@@ -117,7 +117,7 @@ const invitationSection = {
       `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00192`,
       `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/album/NQM00558`,
       `${cdnLink2}/f_auto,q_auto,h_0.40,w_0.40/NQM00576`],
-  activeDay: 28,
+  activeDay: 27,
 };
 
 // album section
@@ -168,9 +168,9 @@ const giftSection = {
 const timerSection = {
   weddingTime: {
     year: 2026,
-    day: 28,
+    day: 27,
     month: 12,
-    hour: 13,    // 24-hour format
+    hour: 11,    // 24-hour format
     minute: 0,
     second: 0,
   },
