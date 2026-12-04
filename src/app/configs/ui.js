@@ -164,7 +164,7 @@ const timerSection = {
     year: 2026,
     day: 28,
     month: 12,
-    hour: 13,    // 24-hour format
+    hour: 11,    // 24-hour format
     minute: 0,
     second: 0,
   },
@@ -172,8 +172,8 @@ const timerSection = {
     year: 2026,
     day: 27,
     month: 12,
-    hour: 16,    // 24-hour format
-    minute: 30,
+    hour: 11,    // 24-hour format
+    minute: 0,
     second: 0,
   },
 };
@@ -183,7 +183,7 @@ const timeSection = {
   full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
   milestones: [
     { label: "Lễ Thành Hôn", ...timerSection.weddingTime },
-    { label: "Tiệc Nhà Trai", ...timerSection.partyTime },
+    { label: "Tiệc Nhà Gái", ...timerSection.partyTime },
   ],
 };
 
