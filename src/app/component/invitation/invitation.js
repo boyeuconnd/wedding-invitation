@@ -70,11 +70,7 @@ function Invitation() {
         </div>
       </div>
       <Days title="Tháng 12" activeDay={activeDay} />
-      <Infomation
-        time={wedInfo.time}
-        bride={wedInfo.bride}
-        groom={wedInfo.groom}
-      />
+      <Infomation groom={wedInfo.groom} bride={wedInfo.bride} />
     </div>
   );
 }

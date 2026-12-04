@@ -30,25 +30,42 @@
 }
 
 .date {
-  font-size: 1.6rem;
-  font-weight: lighter;
-  font-family: Ultra;
   font-weight: 600;
+  font-family: Ultra;
   font-size: 2.2rem;
   text-align: center;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  .milestone {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .milestone + .milestone {
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    padding-top: 24px;
+  }
+
+  .date-label {
+    font-family: Roman;
+    font-size: 3.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
 
   .date-detail {
     margin-left: 12px;
     padding-right: 12px;
-    font-size: 5rem;
-    letter-spacing: 7px;
+    font-size: 4rem;
+    letter-spacing: 7.5px;
     text-align: center;
-  }
-
-  .date-detail:last-child {
-    border-right: none;
   }
 }
 
@@ -78,8 +95,8 @@
 }
 
 .contact-label {
-  font-family: StyleScript;
-  font-size: 2.6rem;
+  font-family: Roman;
+  font-size: 2.3rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;

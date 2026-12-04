@@ -5,8 +5,19 @@ import { FaPhone } from "react-icons/fa6";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import House from "@/app/icons/house";
+import { timeSection } from "@/app/configs/ui";
 
 const cx = classNames.bind(styles);
+
+const pad = (n) => String(n).padStart(2, "0");
+
+function animStyle(inView, delay) {
+  return {
+    transform: inView ? "none" : "translateY(150px)",
+    opacity: inView ? 1 : 0,
+    transition: `all 1.5s cubic-bezier(0.17, 0.55, 0.55, 1) ${delay}s`,
+  };
+}
 
 function ContactColumn({ data = {}, direction = "left", inView = false }) {
   const {
@@ -54,7 +65,39 @@ function ContactColumn({ data = {}, direction = "left", inView = false }) {
   );
 }
 
-function Infomation({ className, img = "", time = {}, groom = {}, bride = {} }) {
+function TimeMilestone({ milestone, index, inView }) {
+  const items = [
+    { className: "date-label", text: milestone.label },
+    {
+      className: "date-detail",
+      text: `${pad(milestone.day)}/${pad(milestone.month)}`,
+    },
+    { className: "date-detail", text: milestone.year },
+    {
+      className: "date-detail",
+      text: `${pad(milestone.hour)}:${pad(milestone.minute)}`,
+    },
+  ];
+
+  return (
+    <span className={cx("milestone")}>
+      {items.map((item, i) => (
+        <span
+          key={item.text}
+          className={cx(item.className)}
+          style={animStyle(
+            inView,
+            0.5 + Math.round((index * items.length + i) * 35) / 100
+          )}
+        >
+          {item.text}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Infomation({ className, img = "", groom = {}, bride = {} }) {
   const boxRef = useRef();
   const boxInView = useInView(boxRef, { once: true });
   return (
@@ -62,36 +105,14 @@ function Infomation({ className, img = "", time = {}, groom = {}, bride = {} }) 
       <House className={cx("house")} />
 
       <p className={cx("date")}>
-        <span
-          className={cx("date-detail")}
-          style={{
-            transform: boxInView ? "none" : "translateY(150px)",
-            opacity: boxInView ? 1 : 0,
-            transition: "all 1.5s cubic-bezier(0.17, 0.55, 0.55, 1) 0.5s",
-          }}
-        >
-          {time.date}
-        </span>
-        <span
-          className={cx("date-detail")}
-          style={{
-            transform: boxInView ? "none" : "translateY(150px)",
-            opacity: boxInView ? 1 : 0,
-            transition: "all 1.5s cubic-bezier(0.17, 0.55, 0.55, 1) 1s",
-          }}
-        >
-          {time.year}
-        </span>
-        <span
-          className={cx("date-detail")}
-          style={{
-            transform: boxInView ? "none" : "translateY(150px)",
-            opacity: boxInView ? 1 : 0,
-            transition: "all 1.5s cubic-bezier(0.17, 0.55, 0.55, 1) 1.5s",
-          }}
-        >
-          {time.time}
-        </span>
+        {timeSection.milestones.map((milestone, index) => (
+          <TimeMilestone
+            key={milestone.label}
+            milestone={milestone}
+            index={index}
+            inView={boxInView}
+          />
+        ))}
       </p>
 
       <div className={cx("contacts")}>
