@@ -24,12 +24,6 @@ const configConfetti = {
 
 const weddingInfo = [
   {
-    time: {
-      date: "28/12",
-      year: "2026",
-      time: "13:00",
-      full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
-    },
     groom: {
       label: "Chú rể",
       address: "55 Âu Cơ, Phường Nam Định, Tỉnh Ninh Bình",
@@ -174,6 +168,23 @@ const timerSection = {
     minute: 0,
     second: 0,
   },
+  partyTime: {
+    year: 2026,
+    day: 27,
+    month: 12,
+    hour: 16,    // 24-hour format
+    minute: 30,
+    second: 0,
+  },
+};
+
+// time section
+const timeSection = {
+  full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
+  milestones: [
+    { label: "Lễ Thành Hôn", ...timerSection.weddingTime },
+    { label: "Tiệc Nhà Trai", ...timerSection.partyTime },
+  ],
 };
 
 // final section
@@ -368,6 +379,7 @@ export {
   guestbookSection,
   giftSection,
   timerSection,
+  timeSection,
   finalSection,
   WISH_API_LINK,
   metaData,
