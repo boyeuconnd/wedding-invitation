@@ -182,7 +182,7 @@ const timerSection = {
 const timeSection = {
   full: "Thứ Hai, Ngày 28 Tháng 12 năm 2026",
   milestones: [
-    { label: "Lễ Thành Hôn", ...timerSection.weddingTime },
+    { label: "Lễ Vu Quy", ...timerSection.weddingTime },
     { label: "Tiệc Nhà Gái", ...timerSection.partyTime },
   ],
 };
