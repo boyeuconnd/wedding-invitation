@@ -342,15 +342,15 @@
   }
 }
 
-.btn {
+// Ảnh gold_frame.png (1200x1200) chứa 2 khung vàng ở y=270..471 và y=728..929.
+// background-size 100% auto + canh giữa => ảnh bị cắt đúng đoạn y=270..930,
+// khe trống giữa 2 khung nằm đúng giữa wrapper nên chữ rơi vào khe.
+.btn-frame {
+  width: 100%;
+  max-width: 370px;
+  aspect-ratio: 20 / 11; // 1200 : 660 = đúng phần ảnh chứa 2 khung
   margin: 24px 0;
-  font-family: Text;
-  text-transform: uppercase;
-  font-size: 2rem;
-  background-color: transparent;
-  color: #333;
-  border: none;
-  position: relative;
+  background: url("../../fonts/gold_frame.png") center / 100% auto no-repeat;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -359,27 +359,19 @@
   &:hover {
     animation: none;
     cursor: pointer;
+  }
+
+  &:hover .btn-text {
     color: var(--primary);
     font-weight: bold;
   }
 }
 
-.btn::before {
-  content: "";
-  width: 100px;
-  height: 2px;
-  background-color: #333;
-  position: absolute;
-  left: -120px;
-}
-
-.btn:after {
-  content: "";
-  width: 100px;
-  height: 2px;
-  background-color: #333;
-  position: absolute;
-  right: -120px;
+.btn-text {
+  font-family: Text;
+  text-transform: uppercase;
+  font-size: 3rem;
+  color: #333;
 }
 
 @media (max-width: 670px) {
@@ -435,5 +427,8 @@
   }
   .header .title .text {
     font-size: 4rem;
+  }
+  .btn-text {
+    font-size: 1.6rem;
   }
 }

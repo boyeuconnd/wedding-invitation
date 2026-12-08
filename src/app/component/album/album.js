@@ -131,7 +131,7 @@ function Album({ name }) {
 
       <Link
         id="album-more"
-        className={cx("btn")}
+        className={cx("btn-frame")}
         href={`/albums?name=${name}`}
         onClick={(e) => {
           // mở tab mới (ctrl/cmd/shift click) -> không đánh dấu quay lại
@@ -139,7 +139,7 @@ function Album({ name }) {
           sessionStorage.setItem("wi_from_album", "1");
         }}
       >
-        Xem hết album
+        <span className={cx("btn-text")}>Xem hết album</span>
       </Link>
     </div>
   );
