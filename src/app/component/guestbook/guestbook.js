@@ -33,19 +33,23 @@ function GuestBook({ fName }) {
   const [willArrive, setWillArrive] = useState(null);
 
   const [active, setActive] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const handleChangeRadio = (type) => {
     setWillArrive(type);
   };
 
   const handleSendMessage = useDebounce(() => {
-    const isValid = validation({name, wish, isAttend: willArrive});
-    if(!isValid) return;
+    const isValid = validation({ name, wish, isAttend: willArrive });
+    if (!isValid) {
+      setIsSending(false);
+      return;
+    }
     const now = new Date();
     const last = new Date(guestbookSection.time);
 
     if (isValid && now.getTime() <= last.getTime()) {
-      var data = {name, wish, isAttend: willArrive};
+      var data = { name, wish, isAttend: willArrive };
       fetch(WISH_API_LINK, {
         method: "POST",
         headers: {
@@ -53,21 +57,28 @@ function GuestBook({ fName }) {
         },
         body: JSON.stringify({
           token: TOKEN_BODY,
-          data
+          data,
         }),
       })
-          .then((response) => response.json())
-          .then((data) => {
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            return response.json();
+          })
+          .then(() => {
             setName("");
             setWish("");
             setWillArrive(null);
             setActive(true);
           })
           .catch((error) => {
-            console.log(error)
+            console.log(error);
             alert("Xin lỗi ! Có lỗi phía server .");
-          });
+          })
+          .finally(() => setIsSending(false));
     } else {
+      setIsSending(false);
       alert("Hết thời gian chúc mừng");
     }
   }, 1300);
@@ -173,10 +184,14 @@ function GuestBook({ fName }) {
           className={cx("btn")}
           style={{
             transform: isInView ? "translateY(0)" : "translateY(80px)",
-            opacity: isInView ? 1 : 0,
+            opacity: isInView ? (isSending ? 0.6 : 1) : 0,
             transition: "all 1s cubic-bezier(0.17, 0.55, 0.55, 1) ",
           }}
-          onClick={handleSendMessage}
+          disabled={isSending}
+          onClick={() => {
+            setIsSending(true);
+            handleSendMessage();
+          }}
         >
           {renderIcon(willArrive)}
           Gửi lời nhắn
