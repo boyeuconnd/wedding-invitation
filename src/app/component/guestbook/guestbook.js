@@ -149,6 +149,7 @@ function GuestBook({ fName }) {
             type="radio"
             id="yes"
             name="will_arrive"
+            checked={willArrive === "yes"}
             onChange={(e) => handleChangeRadio("yes")}
             value="Sẽ đến dự tiệc"
           />
@@ -158,6 +159,7 @@ function GuestBook({ fName }) {
             type="radio"
             id="no"
             name="will_arrive"
+            checked={willArrive === "no"}
             value="Không thể đến dự"
             onChange={(e) => handleChangeRadio("no")}
           />
@@ -167,6 +169,7 @@ function GuestBook({ fName }) {
             type="radio"
             name="will_arrive"
             id="or"
+            checked={willArrive === "or"}
             value="Không biết"
             onChange={(e) => handleChangeRadio("or")}
           />
