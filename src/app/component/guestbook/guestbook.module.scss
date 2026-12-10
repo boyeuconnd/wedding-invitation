@@ -120,6 +120,10 @@
     font-weight: bold;
     cursor: pointer;
     overflow-y: hidden;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
   }
 
   @keyframes slideUp {
