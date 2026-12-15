@@ -3,6 +3,7 @@ import images from "../images";
 const WISH_API_LINK = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT || "";
 const TOKEN_BODY = process.env.NEXT_PUBLIC_GG_APPS_SCRIPT_TOKEN_BODY || "";
 const cdnLink2 = "https://res.cloudinary.com/ph4aqsxn/image/upload";
+const MUSIC_URL = process.env.NEXT_PUBLIC_MUSIC_URL || "";
 
 // common
 
@@ -384,4 +385,5 @@ export {
   WISH_API_LINK,
   metaData,
   TOKEN_BODY,
+  MUSIC_URL,
 };
