@@ -3,9 +3,9 @@ import styles from "./disk.module.scss";
 import classNames from "classnames/bind";
 import { useEffect, useRef, useContext } from "react";
 import { MultiContext } from "@/app/context";
+import { MUSIC_URL } from "@/app/configs/ui";
 
 const cx = classNames.bind(styles);
-const MUSIC_URL = process.env.NEXT_PUBLIC_MUSIC_URL || "";
 
 function Disk() {
   const ref = useRef(null);
