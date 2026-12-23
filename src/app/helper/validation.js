@@ -9,8 +9,8 @@ export default function validation({ name, wish, isAttend }) {
   if (wish.trim() === "") {
     alert("Vui lòng nhập lời chúc của bạn ! ");
     return false;
-  } else if (wish.trim().length > 300) {
-    alert("Vui lòng nhập lời chúc của bạn dưới 300 kí tự");
+  } else if (wish.trim().length > 2000) {
+    alert("Vui lòng nhập lời chúc của bạn dưới 2000 kí tự");
     return false;
   } else if (wish.trim().length < 20) {
     alert("Vui lòng nhập lời chúc của bạn trên 20 kí tự");

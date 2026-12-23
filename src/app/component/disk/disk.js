@@ -32,6 +32,7 @@ function Disk() {
     if (trackIndex < TRACKS.length - 1) {
       setTrackIndex(trackIndex + 1);
     } else {
+      setTrackIndex(0);
       dispatch({ type: "TURN_OFF" });
     }
   };
